@@ -35,6 +35,9 @@ function M.createFile(data)
   -- Add the user's code
   vim.list_extend(result, lines)
 
+  -- Optional blank line
+  table.insert(result, "")
+
   vim.list_extend(result, footer)
 
   vim.fn.writefile(result, filepath)
