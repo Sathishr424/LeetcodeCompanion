@@ -1,5 +1,5 @@
 local M = {}
-local rpc = require("leetcode.rpc")
+local rpc = require("leetcode-companion.rpc")
 
 function M.setup()
   rpc.register()

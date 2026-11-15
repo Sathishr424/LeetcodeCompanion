@@ -1,5 +1,5 @@
 local M = {}
-local utils = require("leetcode.utils")
+local utils = require("leetcode-companion.utils")
 
 function M.createFile(data)
   assert(type(data) == "table", "Expected a table")
