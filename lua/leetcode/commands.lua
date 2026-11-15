@@ -28,13 +28,14 @@ function M.createFile(data)
 
   -- Add imports first
   vim.list_extend(result, header)
-  vim.list_extend(result, footer)
 
   -- Optional blank line
   table.insert(result, "")
 
   -- Add the user's code
   vim.list_extend(result, lines)
+
+  vim.list_extend(result, footer)
 
   vim.fn.writefile(result, filepath)
 
