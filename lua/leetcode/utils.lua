@@ -13,7 +13,7 @@ function M.getHeader()
     "from sortedcontainers import SortedList",
     "import random",
     "import re, json",
-    "inf = 10**20",
+    "inf: int = 10**20",
     "",
     "def execute_test_cases(raw_input, param_count, func):",
     "    lines = [",
