@@ -21,12 +21,14 @@ function M.createFile(data)
 
   -- Write the file
   local lines = vim.split(data.code, "\n", { plain = true })
-  local imports = utils.getDefaultImports()
+  local header = utils.getHeader()
+  local footer = utils.getFooter()
 
   local result = {}
 
   -- Add imports first
-  vim.list_extend(result, imports)
+  vim.list_extend(result, header)
+  vim.list_extend(result, footer)
 
   -- Optional blank line
   table.insert(result, "")

@@ -1,6 +1,6 @@
 local M = {}
 
-function M.getDefaultImports()
+function M.getHeader()
   return {
     "from typing import *",
     "from collections import defaultdict, deque, Counter",
@@ -13,6 +13,32 @@ function M.getDefaultImports()
     "from sortedcontainers import SortedList",
     "import random",
     "import re",
+    "inf = 10**20",
+    "import re, json",
+    "inf: int = 10**20",
+    "def execute_test_cases(raw_input, param_count, func):",
+        "lines = [",
+            "line.strip()",
+            "for line in raw_input.strip().splitlines()",
+            "if line.strip()",
+        "]",
+        "test_cases = []",
+        "for i in range(0, len(lines), param_count):",
+            "params = [",
+                "json.loads(line)",
+                "for line in lines[i:i + param_count]",
+            "]",
+            "print(func(*params))",
+            "test_cases.append(params)",
+        "return test_cases",
+  }
+end
+
+function M.getFooter()
+  return {
+    "sol = Solution()",
+    'execute_test_cases("""',
+    '""", 3, sol.)'
   }
 end
 
