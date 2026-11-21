@@ -25,6 +25,7 @@ function M.getHeader()
     "    test_cases = []",
     "",
     "    for i in range(0, len(lines), param_count):",
+    "        if limit != -1 and (i // param_count) == limit: break",
     "        params = [",
     "            json.loads(line)",
     "            for line in lines[i:i + param_count]",
@@ -32,7 +33,6 @@ function M.getHeader()
     "",
     "        print(func(*params))",
     "        test_cases.append(params)",
-    "        if limit != -1 and i + 1 == limit: break",
     "",
     "    return test_cases",
   }
