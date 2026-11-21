@@ -15,7 +15,7 @@ function M.getHeader()
     "import re, json",
     "inf: int = 10**20",
     "",
-    "def execute_test_cases(raw_input, param_count, func):",
+    "def execute_test_cases(raw_input, param_count, func, limit=-1):",
     "    lines = [",
     "        line.strip()",
     "        for line in raw_input.strip().splitlines()",
@@ -32,6 +32,7 @@ function M.getHeader()
     "",
     "        print(func(*params))",
     "        test_cases.append(params)",
+    "        if limit != -1 and i + 1 == limit: break",
     "",
     "    return test_cases",
   }
