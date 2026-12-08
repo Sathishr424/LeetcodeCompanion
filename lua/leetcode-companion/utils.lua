@@ -40,12 +40,10 @@ end
 
 
 function M.getFooter(test_cases, function_name, param_count)
-  return {
-    "sol = Solution()",
-    'execute_test_cases("""',
-    test_cases
-    '""", ' .. param_count .. ', sol.'.. function_name ..')'
-  }
+  local lines = { "sol = Solution()", 'execute_test_cases("""' }
+  vim.list_extend(lines, vim.split(test_cases, "\n"))
+  table.insert(lines, '""", ' .. param_count .. ", sol." .. function_name .. ")")
+  return lines
 end
 
 return M
