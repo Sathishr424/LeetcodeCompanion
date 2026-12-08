@@ -4,7 +4,10 @@ local utils = require("leetcode-companion.utils")
 function M.createFile(data)
   assert(type(data) == "table", "Expected a table")
   assert(type(data.name) == "string", "Missing file name")
+  assert(type(data.functionName) == "string", "Missing functionNmae")
   assert(type(data.code) == "string", "Missing code")
+  assert(type(data.testcases) == "string", "Missing testcases")
+  assert(type(data.parameterCount) == "string", "Missing parameterCount")
   -- assert(type(data.code) == "table", "Expected code to be a list of lines")
   -- Get the project root (LazyVim utility)
   local root = LazyVim.root()
@@ -22,7 +25,7 @@ function M.createFile(data)
   -- Write the file
   local lines = vim.split(data.code, "\n", { plain = true })
   local header = utils.getHeader()
-  local footer = utils.getFooter()
+  local footer = utils.getFooter(data.testcases, data.functionName, data.parameterCount)
 
   local result = {}
 

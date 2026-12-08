@@ -39,11 +39,12 @@ function M.getHeader()
 end
 
 
-function M.getFooter()
+function M.getFooter(test_cases, function_name, param_count)
   return {
     "sol = Solution()",
     'execute_test_cases("""',
-    '""", 3, sol.)'
+    test_cases
+    '""", ' .. param_count .. ', sol.'.. function_name ..')'
   }
 end
 
